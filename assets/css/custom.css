@@ -12,6 +12,7 @@
 
 :root{
   --ui-font: "Space Grotesk", "Noto Sans SC", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --site-gold: #C5A46D;
 }
 
 body, button, input, select, textarea, .pagination {
@@ -29,7 +30,21 @@ body, button, input, select, textarea, .pagination {
   letter-spacing: 0;
   white-space: nowrap;              /* prevent wrapping that shifts layout */
   line-height: 1.2;                 /* tighten if needed */
-  color: #C5A46D !important;
+  color: var(--site-gold) !important;
+}
+
+.project-list h1 > a.external-link {
+  color: #795723;
+}
+
+.colorscheme-dark .project-list h1 > a.external-link {
+  color: var(--site-gold);
+}
+
+@media (prefers-color-scheme: dark) {
+  .colorscheme-auto .project-list h1 > a.external-link {
+    color: var(--site-gold);
+  }
 }
 
 /* Use the same typeface for content and headings. */
