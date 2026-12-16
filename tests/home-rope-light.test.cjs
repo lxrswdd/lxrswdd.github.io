@@ -10,6 +10,7 @@ function setup({ reduced = false, dark = true, loaded = true, stage = 'dark', su
   let now = 0;
   let nextFrame = 0;
   let box = { left: 90, top: 160, width: 400, height: 400 * 4 / 3 };
+  let scrollX = 0, scrollY = 0;
   const frames = new Map();
   const mutations = [];
   const pageEvents = {};
@@ -33,7 +34,7 @@ function setup({ reduced = false, dark = true, loaded = true, stage = 'dark', su
   const canvas = {
     dataset: { ropeState: 'waiting' },
     getContext: () => supported ? context : null,
-    getBoundingClientRect: () => ({ width: canvasWidth, height: 860 }),
+    getBoundingClientRect: () => ({ left: -scrollX, top: -scrollY, width: canvasWidth, height: 860 }),
   };
   const photo = {
     complete: loaded, naturalWidth: loaded ? 900 : 0,
@@ -42,7 +43,7 @@ function setup({ reduced = false, dark = true, loaded = true, stage = 'dark', su
   const avatar = {
     dataset: { avatarStage: stage },
     querySelector: () => photo,
-    getBoundingClientRect: () => box,
+    getBoundingClientRect: () => ({ ...box, left: box.left - scrollX, top: box.top - scrollY }),
   };
   const body = { classList: { contains: value => value === 'colorscheme-dark' && dark } };
   const document = {
@@ -99,6 +100,8 @@ function setup({ reduced = false, dark = true, loaded = true, stage = 'dark', su
     reduce(value) { reducedMedia.matches = value; reducedMedia.change(); tick(0); },
     dark(value) { dark = value; mutations.filter(m => m.target === body).forEach(m => m.callback()); tick(0); },
     resize(next) { box = next; window.resize(); },
+    scroll(x, y) { scrollX = x; scrollY = y; },
+    redraw() { window.resize(); },
   };
 }
 
@@ -305,4 +308,28 @@ test('canvas backing size follows its CSS bounds so scrollbars do not offset the
   const h = setup({ canvasWidth: 1265 });
   assert.equal(h.canvas.width, 2530);
   assert.equal(h.canvas.height, 1720);
+});
+
+test('scrolling keeps the figure and torch anchored to the page during animation and after playback', () => {
+  const h = setup();
+  h.advance(3000);
+  h.stage('photo');
+  h.advance(180);
+  const position = { ...h.translations[0] };
+  const beamX = h.canvas.dataset.beamX;
+  const ropeEnd = h.canvas.dataset.ropeEnd;
+  h.scroll(15, 240);
+  h.advance(100);
+  assert.deepEqual(h.translations[0], position);
+  assert.equal(h.canvas.dataset.beamX, beamX);
+  assert.equal(h.canvas.dataset.ropeEnd, ropeEnd);
+  h.stage('video');
+  h.scroll(0, 400);
+  h.redraw();
+  assert.deepEqual(h.translations[0], position);
+  assert.equal(h.canvas.dataset.beamX, beamX);
+  assert.equal(h.frames.size, 0);
+  h.scroll(0, 0);
+  h.redraw();
+  assert.deepEqual(h.translations[0], position);
 });

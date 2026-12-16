@@ -104,6 +104,18 @@
     ctx.fillText(character, x, y);
   }
 
+  function measurePhoto() {
+    const photoBounds = avatar.getBoundingClientRect();
+    const canvasBounds = canvas.getBoundingClientRect();
+    // Keep drawing coordinates relative to the page layer, not the viewport.
+    box = {
+      left: photoBounds.left - canvasBounds.left,
+      top: photoBounds.top - canvasBounds.top,
+      width: photoBounds.width,
+      height: photoBounds.height,
+    };
+  }
+
   function draw() {
     clear();
     if (!box || mode === "waiting" || mode === "done") return;
@@ -166,7 +178,7 @@
     if (!enabled() || mode === "waiting" || mode === "done") return;
     elapsed += previousTime === null ? 0 : Math.min(now - previousTime, 100);
     previousTime = now;
-    box = avatar.getBoundingClientRect();
+    measurePhoto();
     draw();
     frame = requestAnimationFrame(animate);
   }
@@ -228,7 +240,7 @@
     canvas.width = Math.ceil(width * ratio);
     canvas.height = Math.ceil(height * ratio);
     ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
-    box = avatar.getBoundingClientRect();
+    measurePhoto();
     if (enabled()) draw();
   }
 

@@ -1,5 +1,5 @@
-# [Evaluating AI-Manipulated Video Detectors under Real-World Distribution Shifts](https://anonymous-rpg.github.io/RealityPerceptionGap/)
+# [*Reality Perception Gap*: Are AI-Manipulated Video Detectors Ready for the Real World?](https://lxrswdd.github.io/RPG/)
 
-# [Video Relighting](https://lxrswdd.github.io/Hi-Light.github.io/)
+# [Hi-*Light*: *A path to high-fidelity, high-resolution video relighting — with a refined evaluation paradigm*.](https://lxrswdd.github.io/Hi-Light.github.io/)
 
-# [Psychoanalysis of VLM's behaviour](https://lxrswdd.github.io/AIpsych/)
+# [How Scaling VLMs Trades Cognitive Biases](https://lxrswdd.github.io/AIpsych/)

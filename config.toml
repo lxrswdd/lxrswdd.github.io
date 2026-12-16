@@ -41,7 +41,7 @@ url  = "gallery/"
 weight = 4
 
 [[menu.main]]
-name = "Research Highlights"
+name = "Project"
 url  = "demo/"
 weight = 3
 
