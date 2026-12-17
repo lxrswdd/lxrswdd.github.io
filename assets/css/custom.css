@@ -33,6 +33,11 @@ body, button, input, select, textarea, .pagination {
   color: var(--site-gold) !important;
 }
 
+.project-list h1 {
+  font-size: 2.8rem;
+  line-height: 1.2;
+}
+
 .project-list h1 > a.external-link {
   color: #795723;
 }
