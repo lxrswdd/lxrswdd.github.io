@@ -42,6 +42,32 @@ body, button, input, select, textarea, .pagination {
   color: #795723;
 }
 
+.project-list h1 > a.external-link::after {
+  content: "\00a0\2197" / "";
+  display: inline-block;
+  font-size: 0.6em;
+  vertical-align: 0.2em;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .project-list h1 > a.external-link::after {
+    animation: project-link-nudge 3s ease-in-out infinite;
+  }
+
+  .project-list h1:nth-of-type(2) > a.external-link::after {
+    animation-delay: 0.2s;
+  }
+
+  .project-list h1:nth-of-type(3) > a.external-link::after {
+    animation-delay: 0.4s;
+  }
+
+  @keyframes project-link-nudge {
+    0%, 24%, 100% { transform: translate(0, 0); }
+    12% { transform: translate(2px, -2px); }
+  }
+}
+
 .colorscheme-dark .project-list h1 > a.external-link {
   color: var(--site-gold);
 }
